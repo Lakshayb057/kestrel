@@ -8,6 +8,7 @@ import { HonestComparison } from './components/HonestComparison';
 import { Pricing } from './components/Pricing';
 import { Footer } from './components/Footer';
 import { EasterEggTerminal } from './components/EasterEggTerminal';
+import { BackgroundVideo } from './components/BackgroundVideo';
 import { useTheme } from './hooks/useTheme';
 import { useKonami } from './hooks/useKonami';
 
@@ -21,8 +22,11 @@ export const App: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white bg-grid-pattern transition-colors duration-200 selection:bg-[#1ed760] selection:text-black">
+    <div className="min-h-screen bg-black text-white relative transition-colors duration-200 selection:bg-[#1ed760] selection:text-black">
       
+      {/* 8-Second Cinematic Looping Background Video Engine */}
+      <BackgroundVideo />
+
       {/* Sticky Top Navbar */}
       <Navbar 
         theme={theme} 
@@ -31,7 +35,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Page Content Flow */}
-      <main className="relative">
+      <main className="relative z-10">
         <Hero />
         <ProductShowcase />
         <Architecture />
