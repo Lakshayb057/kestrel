@@ -21,7 +21,7 @@ export const App: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#090a0f] text-slate-900 dark:text-slate-100 bg-grid-pattern transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-black text-white bg-grid-pattern transition-colors duration-200 selection:bg-[#1ed760] selection:text-black">
       
       {/* Sticky Top Navbar */}
       <Navbar 

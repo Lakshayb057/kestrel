@@ -4,21 +4,33 @@
 
 @layer base {
   :root {
+    --bg-main: #000000;
+    --bg-card: #121212;
+    --bg-card-subtle: #181818;
+    --border-card: #282828;
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+    --accent-green: #1ed760;
+  }
+
+  .dark {
+    --bg-main: #000000;
+    --bg-card: #121212;
+    --bg-card-subtle: #181818;
+    --border-card: #282828;
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+    --accent-green: #1ed760;
+  }
+
+  .light {
     --bg-main: #f8fafc;
     --bg-card: #ffffff;
     --bg-card-subtle: #f1f5f9;
     --border-card: #e2e8f0;
     --text-main: #0f172a;
     --text-muted: #64748b;
-  }
-
-  .dark {
-    --bg-main: #090a0f;
-    --bg-card: #0f111a;
-    --bg-card-subtle: #161926;
-    --border-card: #232738;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
+    --accent-green: #169c46;
   }
 
   body {
@@ -33,54 +45,64 @@
   }
 }
 
-/* Custom crisp scrollbars */
+/* Custom Spotify Green Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: #282828;
   border-radius: 9999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: #1ed760;
 }
 
-/* Subtle background grid pattern */
+/* Subtle Spotify Grid Pattern with Ambient Glow */
 .bg-grid-pattern {
-  background-size: 32px 32px;
+  background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(30, 215, 96, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 215, 96, 0.035) 1px, transparent 1px);
 }
 
-.dark .bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+.spotify-glow {
+  box-shadow: 0 0 40px -10px rgba(30, 215, 96, 0.25);
+}
+
+.spotify-pill-btn {
+  background-color: #1ed760;
+  color: #000000;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: all 0.2s cubic-bezier(0.3, 0, 0, 1);
+}
+
+.spotify-pill-btn:hover {
+  background-color: #1fdf64;
+  transform: scale(1.04);
+}
+
+.spotify-pill-btn:active {
+  transform: scale(0.98);
 }
 
 /* CRT Scanline effect for Easter Egg */
 .crt-scanlines {
   background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.35) 50%
+    rgba(0, 0, 0, 0) 50%, 
+    rgba(0, 0, 0, 0.4) 50%
   ), linear-gradient(
     90deg,
-    rgba(255, 0, 0, 0.03),
+    rgba(30, 215, 96, 0.03),
     rgba(0, 255, 0, 0.01),
-    rgba(0, 0, 255, 0.03)
+    rgba(30, 215, 96, 0.03)
   );
   background-size: 100% 3px, 3px 100%;
 }

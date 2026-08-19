@@ -12,46 +12,46 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/75 dark:bg-[#090a0f]/80 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-200">
+    <nav className="sticky top-0 z-40 w-full backdrop-blur-xl bg-black/85 border-b border-[#282828] transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
           {/* Brand Logo & Version Badge */}
           <div className="flex items-center gap-3">
             <a href="#" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shadow-sm shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200">
-                <div className="w-full h-full bg-[#090a0f] rounded-[7px] flex items-center justify-center">
-                  <Activity className="w-4 h-4 text-cyan-400" />
+              <div className="w-8 h-8 rounded-full bg-[#1ed760] p-[2px] shadow-lg shadow-[#1ed760]/20 group-hover:scale-110 transition-transform duration-200 flex items-center justify-center">
+                <div className="w-full h-full bg-black rounded-full flex items-center justify-center">
+                  <Activity className="w-4 h-4 text-[#1ed760]" />
                 </div>
               </div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white font-mono">
-                  kestrel<span className="text-indigo-600 dark:text-indigo-400">.</span>
+              <div className="flex items-baseline gap-1">
+                <span className="text-lg font-extrabold tracking-tight text-white font-mono">
+                  kestrel<span className="text-[#1ed760]">.</span>
                 </span>
               </div>
             </a>
 
-            <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/20 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>v1.4.2 Core: Active</span>
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1ed760]/10 border border-[#1ed760]/30 text-[11px] font-mono font-medium text-[#1ed760]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1ed760] animate-pulse" />
+              <span>v1.4.2 Engine Live</span>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href="#workbench" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
+          <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#b3b3b3]">
+            <a href="#workbench" className="hover:text-[#1ed760] hover:scale-105 transition-all">
               Workbench
             </a>
-            <a href="#architecture" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
+            <a href="#architecture" className="hover:text-[#1ed760] hover:scale-105 transition-all">
               Architecture
             </a>
-            <a href="#features" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
+            <a href="#features" className="hover:text-[#1ed760] hover:scale-105 transition-all">
               Capabilities
             </a>
-            <a href="#comparison" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-              Vs Cloud SaaS
+            <a href="#comparison" className="hover:text-[#1ed760] hover:scale-105 transition-all">
+              Vs Cloud APM
             </a>
-            <a href="#pricing" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
+            <a href="#pricing" className="hover:text-[#1ed760] hover:scale-105 transition-all">
               Pricing
             </a>
           </div>
@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
             <button
               onClick={onOpenTerminal}
               title="Open Debug Terminal (or press ~)"
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors"
+              className="p-2 rounded-full text-[#b3b3b3] hover:text-white bg-[#181818] hover:bg-[#282828] border border-[#282828] hover:border-[#1ed760]/40 transition-all cursor-pointer"
             >
               <Terminal className="w-4 h-4" />
             </button>
@@ -71,9 +71,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
             <button
               onClick={toggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors"
+              className="p-2 rounded-full text-[#b3b3b3] hover:text-[#1ed760] bg-[#181818] hover:bg-[#282828] border border-[#282828] hover:border-[#1ed760]/40 transition-all cursor-pointer"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#1ed760]" /> : <Moon className="w-4 h-4 text-[#1ed760]" />}
             </button>
 
             {/* GitHub Link */}
@@ -81,19 +81,19 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
               href="https://github.com"
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors"
+              className="p-2 rounded-full text-[#b3b3b3] hover:text-white bg-[#181818] hover:bg-[#282828] border border-[#282828] hover:border-[#1ed760]/40 transition-all"
               aria-label="GitHub Repository"
             >
               <Github className="w-4 h-4" />
             </a>
 
-            {/* Primary Action Button */}
+            {/* Primary Action Button - Spotify Pill */}
             <a
               href="#install"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm shadow-indigo-600/20 active:scale-[0.98] transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] hover:scale-105 shadow-md shadow-[#1ed760]/20 active:scale-95 transition-all"
             >
               <span>Install CLI</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </a>
           </div>
 
@@ -102,17 +102,17 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
             <button
               onClick={toggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10"
+              className="p-2 rounded-full text-[#b3b3b3] bg-[#181818] border border-[#282828]"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#1ed760]" /> : <Moon className="w-4 h-4 text-[#1ed760]" />}
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200 dark:border-white/10"
+              className="p-2 rounded-full text-[#b3b3b3] hover:text-white bg-[#181818] border border-[#282828]"
               aria-label="Open navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#1ed760]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -121,63 +121,63 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
 
       {/* Mobile navigation drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#090a0f]/95 backdrop-blur-lg px-4 pt-2 pb-6 space-y-3">
-          <div className="flex flex-col space-y-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+        <div className="md:hidden border-b border-[#282828] bg-black/95 backdrop-blur-2xl px-4 pt-2 pb-6 space-y-3">
+          <div className="flex flex-col space-y-2 text-sm font-semibold text-[#b3b3b3]">
             <a
               href="#workbench"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/5"
+              className="px-3 py-2 rounded-xl hover:bg-[#181818] hover:text-[#1ed760]"
             >
               Workbench
             </a>
             <a
               href="#architecture"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/5"
+              className="px-3 py-2 rounded-xl hover:bg-[#181818] hover:text-[#1ed760]"
             >
               Architecture
             </a>
             <a
               href="#features"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/5"
+              className="px-3 py-2 rounded-xl hover:bg-[#181818] hover:text-[#1ed760]"
             >
               Capabilities
             </a>
             <a
               href="#comparison"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/5"
+              className="px-3 py-2 rounded-xl hover:bg-[#181818] hover:text-[#1ed760]"
             >
-              Vs Cloud SaaS
+              Vs Cloud APM
             </a>
             <a
               href="#pricing"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/5"
+              className="px-3 py-2 rounded-xl hover:bg-[#181818] hover:text-[#1ed760]"
             >
               Pricing
             </a>
           </div>
 
-          <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2.5">
+          <div className="pt-3 border-t border-[#282828] flex flex-col gap-2.5">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenTerminal();
               }}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full text-xs font-mono text-[#b3b3b3] bg-[#181818] border border-[#282828] hover:border-[#1ed760]/40 hover:text-white"
             >
-              <Terminal className="w-3.5 h-3.5" />
+              <Terminal className="w-3.5 h-3.5 text-[#1ed760]" />
               <span>Launch Terminal HUD (~)</span>
             </button>
             <a
               href="#install"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm"
+              className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] shadow-md shadow-[#1ed760]/20"
             >
               <span>Install CLI (Free Open Source)</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </a>
           </div>
         </div>

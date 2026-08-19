@@ -12,11 +12,12 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
     '====================================================================',
     '       K E S T R E L   K E R N E L   D I A G N O S T I C S          ',
     '       Acdyon Technologies Engineering Frontend Challenge Edition   ',
+    '       [Spotify Dark Black & Neon Green Edition Activated]          ',
     '====================================================================',
     'Type "help" for diagnostic commands or "acdyon" for team message.',
     '',
   ]);
-  const [colorMode, setColorMode] = useState<'green' | 'amber' | 'cyan'>('green');
+  const [colorMode, setColorMode] = useState<'spotify' | 'amber' | 'cyan'>('spotify');
   const [isMatrixRunning, setIsMatrixRunning] = useState(false);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,7 +70,7 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
           '  matrix   - Toggle falling Matrix data rain mode',
           '  trace    - Simulate real-time eBPF kernel loopback interception',
           '  stats    - Print local memory and proxy latency benchmarks',
-          '  theme    - Switch CRT phosphor color (green / amber / cyan)',
+          '  theme    - Switch CRT phosphor color (spotify green / amber / cyan)',
           '  clear    - Clear current terminal console',
           '  exit     - Close diagnostics terminal HUD'
         );
@@ -85,8 +86,8 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
           '',
           '>> Greetings Acdyon Technologies Reviewer!',
           '>> "Build It Like You Mean It."',
-          '>> We crafted this home page with systems thinking, authentic copy,',
-          '>> zero fabricated social proof, real dark/light tokens, and 60fps micro-interactions.',
+          '>> We customized this entire experience in a bespoke Spotify Dark Black & Neon Green theme.',
+          '>> Zero fake testimonials, real dark tokens, 60fps micro-interactions.',
           '>> Hope you enjoyed the Konami code easter egg! 🚀'
         );
         break;
@@ -116,7 +117,7 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
         break;
 
       case 'theme':
-        setColorMode(prev => (prev === 'green' ? 'amber' : prev === 'amber' ? 'cyan' : 'green'));
+        setColorMode(prev => (prev === 'spotify' ? 'amber' : prev === 'amber' ? 'cyan' : 'spotify'));
         output.push(`>> Phosphor palette switched.`);
         break;
 
@@ -144,37 +145,37 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
   const getTextColor = () => {
     if (colorMode === 'amber') return 'text-amber-400 border-amber-500/30';
     if (colorMode === 'cyan') return 'text-cyan-400 border-cyan-500/30';
-    return 'text-emerald-400 border-emerald-500/30';
+    return 'text-[#1ed760] border-[#1ed760]/30';
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl animate-in fade-in duration-200">
       
       {/* CRT Monitor Frame */}
-      <div className="relative w-full max-w-4xl h-[560px] rounded-2xl bg-black border-2 border-slate-700 shadow-2xl shadow-emerald-950/40 flex flex-col overflow-hidden crt-scanlines">
+      <div className="relative w-full max-w-4xl h-[560px] rounded-3xl bg-black border-2 border-[#1ed760]/40 shadow-2xl shadow-[#1ed760]/20 flex flex-col overflow-hidden crt-scanlines">
         
         {/* Terminal Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 text-xs font-mono select-none">
+        <div className="flex items-center justify-between px-5 py-3 bg-[#121212] border-b border-[#282828] text-xs font-mono select-none">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 cursor-pointer" onClick={onClose} />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            <span className="ml-2 text-slate-400 flex items-center gap-1.5">
-              <TerminalIcon className="w-3.5 h-3.5" />
-              <span>kestrel-kernel-hud // easter_egg_v1</span>
+            <span className="w-3 h-3 rounded-full bg-rose-500 cursor-pointer" onClick={onClose} />
+            <span className="w-3 h-3 rounded-full bg-amber-500" />
+            <span className="w-3 h-3 rounded-full bg-[#1ed760]" />
+            <span className="ml-2 text-[#b3b3b3] flex items-center gap-1.5 font-bold">
+              <TerminalIcon className="w-3.5 h-3.5 text-[#1ed760]" />
+              <span>kestrel-kernel-hud // spotify_edition_v1</span>
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setColorMode(prev => (prev === 'green' ? 'amber' : prev === 'amber' ? 'cyan' : 'green'))}
-              className="px-2 py-0.5 rounded bg-white/10 text-slate-300 hover:text-white text-[10px]"
+              onClick={() => setColorMode(prev => (prev === 'spotify' ? 'amber' : prev === 'amber' ? 'cyan' : 'spotify'))}
+              className="px-3 py-1 rounded-full bg-[#181818] text-white hover:border-[#1ed760]/40 border border-[#282828] text-[10px] font-bold transition-all"
             >
               Phosphor: {colorMode}
             </button>
             <button
               onClick={onClose}
-              className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white"
+              className="p-1 rounded-full hover:bg-[#181818] text-[#b3b3b3] hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
@@ -183,7 +184,7 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
 
         {/* Matrix Rain Canvas background if enabled */}
         {isMatrixRunning && (
-          <div className="absolute inset-0 pointer-events-none opacity-20 flex justify-between font-mono text-[10px] text-emerald-300 overflow-hidden select-none">
+          <div className="absolute inset-0 pointer-events-none opacity-20 flex justify-between font-mono text-[10px] text-[#1ed760] overflow-hidden select-none">
             {Array.from({ length: 24 }).map((_, i) => (
               <div key={i} className="animate-pulse" style={{ animationDuration: `${(i % 5) + 1}s` }}>
                 01011010010101011010010101010110101010100101010110100101010101101010101001010101101001010101011010101
@@ -193,7 +194,7 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
         )}
 
         {/* Terminal Screen Body */}
-        <div className={`flex-1 p-4 sm:p-6 overflow-y-auto font-mono text-xs ${getTextColor()} space-y-1`}>
+        <div className={`flex-1 p-5 sm:p-6 overflow-y-auto font-mono text-xs ${getTextColor()} space-y-1`}>
           {history.map((line, idx) => (
             <div key={idx} className="whitespace-pre-wrap leading-relaxed">
               {line}
@@ -203,7 +204,7 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
         </div>
 
         {/* Command Input Prompt */}
-        <div className="px-4 py-3 bg-black/90 border-t border-slate-800 flex items-center gap-2 font-mono text-xs">
+        <div className="px-5 py-3.5 bg-[#0a0a0a] border-t border-[#282828] flex items-center gap-2 font-mono text-xs">
           <span className={`${getTextColor()} font-bold`}>kestrel@localhost:~$</span>
           <input
             ref={inputRef}
@@ -218,7 +219,7 @@ export const EasterEggTerminal: React.FC<EasterEggTerminalProps> = ({ isOpen, on
               }
             }}
             placeholder="type 'help', 'acdyon', or 'matrix'..."
-            className={`flex-1 bg-transparent focus:outline-none ${getTextColor()} placeholder-slate-600`}
+            className={`flex-1 bg-transparent focus:outline-none ${getTextColor()} placeholder-[#727272]`}
             autoFocus
           />
         </div>

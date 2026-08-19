@@ -290,7 +290,7 @@ export const ProductShowcase: React.FC = () => {
   const getStatusBadge = (status: StatusCode) => {
     if (status >= 200 && status < 300) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#1ed760]/15 text-[#1ed760] border border-[#1ed760]/30">
           <CheckCircle2 className="w-3 h-3" />
           {status}
         </span>
@@ -298,14 +298,14 @@ export const ProductShowcase: React.FC = () => {
     }
     if (status >= 400 && status < 500) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
           <AlertTriangle className="w-3 h-3" />
           {status}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
         <XCircle className="w-3 h-3" />
         {status}
       </span>
@@ -332,41 +332,41 @@ export const ProductShowcase: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 dark:bg-cyan-500/15 border border-cyan-500/20 text-xs font-mono text-cyan-700 dark:text-cyan-300 mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1ed760]/10 border border-[#1ed760]/30 text-xs font-mono text-[#1ed760] mb-3">
             <Cpu className="w-3.5 h-3.5" />
             <span>Interactive Live Product Workbench</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             Not a screenshot. A live developer sandbox.
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+          <p className="mt-3 text-[#b3b3b3] text-sm sm:text-base">
             Click any intercepted trace below to inspect raw payloads, compare schema diffs in real time, or trigger a live synthetic webhook.
           </p>
         </div>
 
-        {/* The Product UI Container */}
-        <div className="rounded-2xl border border-slate-300/80 dark:border-white/10 bg-white dark:bg-[#0c0e17] shadow-2xl shadow-indigo-950/10 overflow-hidden backdrop-blur-xl">
+        {/* The Product UI Container (Spotify Dark Window) */}
+        <div className="rounded-2xl border border-[#282828] bg-[#121212] shadow-2xl shadow-black/80 overflow-hidden backdrop-blur-2xl">
           
           {/* Top Workbench Window Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090a0f]/80">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#282828] bg-[#181818]">
+            <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5 mr-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                <div className="w-3 h-3 rounded-full bg-[#282828] hover:bg-rose-500/80 transition-colors" />
+                <div className="w-3 h-3 rounded-full bg-[#282828] hover:bg-amber-500/80 transition-colors" />
+                <div className="w-3 h-3 rounded-full bg-[#282828] hover:bg-[#1ed760] transition-colors" />
               </div>
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-[#282828] text-xs font-mono text-[#b3b3b3]">
+                <span className="w-2 h-2 rounded-full bg-[#1ed760] animate-pulse" />
                 <span>localhost:8080 (Listening)</span>
               </div>
             </div>
 
-            {/* Live Interactive Trigger Button */}
+            {/* Live Interactive Trigger Button (Spotify Green Pill) */}
             <div className="flex items-center gap-2">
               <button
                 onClick={handleSimulateWebhook}
                 disabled={isSimulating}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] hover:scale-105 disabled:opacity-50 shadow-md shadow-[#1ed760]/20 active:scale-95 transition-all cursor-pointer"
               >
                 <Sparkles className={`w-3.5 h-3.5 ${isSimulating ? 'animate-spin' : ''}`} />
                 <span>{isSimulating ? 'Dispatching...' : 'Simulate Inbound Webhook'}</span>
@@ -374,50 +374,50 @@ export const ProductShowcase: React.FC = () => {
             </div>
           </div>
 
-          {/* Workbench Grid Layout: Left Trace List (1/3) + Right Detail Inspector (2/3) */}
+          {/* Workbench Grid Layout: Left Trace List (5 Cols) + Right Detail Inspector (7 Cols) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px]">
             
-            {/* LEFT PANE: Intercepted Request Stream (5 Cols on LG) */}
-            <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10 flex flex-col bg-slate-50/50 dark:bg-black/20">
+            {/* LEFT PANE: Intercepted Request Stream */}
+            <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#282828] flex flex-col bg-[#121212]">
               
               {/* Search & Filter Header */}
-              <div className="p-3 border-b border-slate-200 dark:border-white/10 space-y-2.5">
+              <div className="p-3.5 border-b border-[#282828] space-y-2.5 bg-black/40">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#727272]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter by route or service..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-full bg-[#181818] border border-[#282828] text-white placeholder-[#727272] focus:outline-none focus:border-[#1ed760] focus:ring-1 focus:ring-[#1ed760] transition-all"
                   />
                 </div>
 
                 {/* Filter Pills */}
-                <div className="flex items-center gap-1 text-[11px] font-mono">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono">
                   {(['ALL', '2xx', '4xx', '5xx'] as const).map((filter) => (
                     <button
                       key={filter}
                       onClick={() => setStatusFilter(filter)}
-                      className={`px-2.5 py-0.5 rounded-md transition-colors ${
+                      className={`px-3 py-0.5 rounded-full transition-all cursor-pointer ${
                         statusFilter === filter
-                          ? 'bg-indigo-600 text-white font-medium shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-white/5'
+                          ? 'bg-[#1ed760] text-black font-bold shadow-sm shadow-[#1ed760]/20'
+                          : 'text-[#b3b3b3] hover:bg-[#181818] hover:text-white'
                       }`}
                     >
                       {filter}
                     </button>
                   ))}
-                  <span className="ml-auto text-slate-400 dark:text-slate-500 text-[10px]">
+                  <span className="ml-auto text-[#727272] text-[10px]">
                     {filteredTraces.length} recorded
                   </span>
                 </div>
               </div>
 
               {/* Trace List Items */}
-              <div className="flex-1 overflow-y-auto divide-y divide-slate-200/60 dark:divide-white/5 max-h-[480px]">
+              <div className="flex-1 overflow-y-auto divide-y divide-[#282828]/60 max-h-[480px]">
                 {filteredTraces.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-slate-400">
+                  <div className="p-8 text-center text-xs text-[#727272]">
                     No traces matched your filter.
                   </div>
                 ) : (
@@ -429,24 +429,24 @@ export const ProductShowcase: React.FC = () => {
                         onClick={() => setSelectedId(trace.id)}
                         className={`w-full text-left p-3.5 transition-all flex flex-col gap-1.5 cursor-pointer ${
                           isSelected
-                            ? 'bg-indigo-500/10 dark:bg-indigo-500/15 border-l-4 border-indigo-600'
-                            : 'hover:bg-slate-100/80 dark:hover:bg-white/[0.02]'
+                            ? 'bg-[#1ed760]/10 border-l-4 border-[#1ed760]'
+                            : 'hover:bg-[#181818]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 overflow-hidden">
-                            <span className="text-[10px] font-bold font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300">
+                            <span className="text-[10px] font-bold font-mono px-1.5 py-0.5 rounded bg-[#282828] text-white">
                               {trace.method}
                             </span>
-                            <span className="text-xs font-mono font-medium text-slate-800 dark:text-slate-200 truncate">
+                            <span className={`text-xs font-mono font-medium truncate ${isSelected ? 'text-[#1ed760]' : 'text-white'}`}>
                               {trace.endpoint}
                             </span>
                           </div>
                           {getStatusBadge(trace.status)}
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                          <span className="flex items-center gap-1 text-[10px] text-slate-400">
+                        <div className="flex items-center justify-between text-[11px] text-[#b3b3b3] font-mono">
+                          <span className="flex items-center gap-1 text-[10px] text-[#727272]">
                             <Clock className="w-3 h-3" />
                             {trace.timestamp}
                           </span>
@@ -457,7 +457,7 @@ export const ProductShowcase: React.FC = () => {
                         </div>
 
                         {!trace.schemaValid && (
-                          <div className="flex items-center gap-1 text-[10px] text-amber-600 dark:text-amber-400 font-medium">
+                          <div className="flex items-center gap-1 text-[10px] text-amber-400 font-medium">
                             <AlertTriangle className="w-3 h-3 shrink-0" />
                             <span className="truncate">Schema Mismatch Detected</span>
                           </div>
@@ -469,18 +469,18 @@ export const ProductShowcase: React.FC = () => {
               </div>
             </div>
 
-            {/* RIGHT PANE: Deep Trace Inspector (7 Cols on LG) */}
-            <div className="lg:col-span-7 flex flex-col bg-white dark:bg-[#0c0e17]">
+            {/* RIGHT PANE: Deep Trace Inspector */}
+            <div className="lg:col-span-7 flex flex-col bg-[#121212]">
               
               {/* Trace Inspector Sub-navigation Tabs */}
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 px-4 py-2 bg-slate-50/70 dark:bg-white/[0.02]">
-                <div className="flex items-center gap-1 text-xs font-medium">
+              <div className="flex items-center justify-between border-b border-[#282828] px-4 py-2 bg-[#181818]/60">
+                <div className="flex items-center gap-1.5 text-xs font-semibold">
                   <button
                     onClick={() => setActiveTab('diff')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       activeTab === 'diff'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#1ed760] text-black font-bold'
+                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
                     }`}
                   >
                     <FileDiff className="w-3.5 h-3.5" />
@@ -492,10 +492,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('payload')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       activeTab === 'payload'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#1ed760] text-black font-bold'
+                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
                     }`}
                   >
                     <Code2 className="w-3.5 h-3.5" />
@@ -504,10 +504,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('headers')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       activeTab === 'headers'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#1ed760] text-black font-bold'
+                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5" />
@@ -516,10 +516,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('timing')}
-                    className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                    className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       activeTab === 'timing'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#1ed760] text-black font-bold'
+                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
                     }`}
                   >
                     <Clock className="w-3.5 h-3.5" />
@@ -528,10 +528,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('curl')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       activeTab === 'curl'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#1ed760] text-black font-bold'
+                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
                     }`}
                   >
                     <Terminal className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export const ProductShowcase: React.FC = () => {
                   </button>
                 </div>
 
-                <span className="text-[11px] font-mono text-slate-400 hidden sm:inline-block">
+                <span className="text-[11px] font-mono text-[#727272] hidden sm:inline-block">
                   {selectedTrace.id}
                 </span>
               </div>
@@ -551,41 +551,41 @@ export const ProductShowcase: React.FC = () => {
                 {activeTab === 'diff' && (
                   <div className="space-y-4">
                     {selectedTrace.schemaValid ? (
-                      <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs flex items-start gap-3">
-                        <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                      <div className="p-4 rounded-2xl bg-[#1ed760]/10 border border-[#1ed760]/30 text-[#1ed760] text-xs flex items-start gap-3">
+                        <ShieldCheck className="w-5 h-5 text-[#1ed760] shrink-0 mt-0.5" />
                         <div>
-                          <div className="font-semibold text-sm">Payload Schema Matches 100%</div>
-                          <p className="mt-1 text-emerald-600 dark:text-emerald-400 text-xs leading-relaxed">
+                          <div className="font-bold text-sm text-white">Payload Schema Matches 100%</div>
+                          <p className="mt-1 text-[#b3b3b3] text-xs leading-relaxed">
                             No field regressions or type mutations detected against your registered TypeScript / Zod definition.
                           </p>
                         </div>
                       </div>
                     ) : (
                       <div className="space-y-3">
-                        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 text-xs flex items-start gap-3">
-                          <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-3">
+                          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <div className="font-semibold text-sm">Schema Incompatibility Detected</div>
-                            <p className="mt-0.5 text-amber-600 dark:text-amber-400 text-xs">
+                            <div className="font-bold text-sm text-white">Schema Incompatibility Detected</div>
+                            <p className="mt-0.5 text-[#b3b3b3] text-xs">
                               The upstream webhook payload mutated a data type without warning:
                             </p>
                           </div>
                         </div>
 
                         {selectedTrace.diff?.map((d, i) => (
-                          <div key={i} className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs space-y-2.5">
-                            <div className="text-cyan-400 font-semibold">{d.field}</div>
+                          <div key={i} className="p-4 rounded-2xl bg-black border border-[#282828] text-white font-mono text-xs space-y-2.5">
+                            <div className="text-[#1ed760] font-bold">{d.field}</div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-                              <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
-                                <div className="text-[10px] text-emerald-400 font-bold uppercase mb-1">Expected Schema</div>
+                              <div className="p-3 rounded-xl bg-[#181818] border border-[#1ed760]/30 text-[#1ed760]">
+                                <div className="text-[10px] text-[#1ed760] font-bold uppercase mb-1">Expected Schema</div>
                                 <code>{d.expected}</code>
                               </div>
-                              <div className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-300">
+                              <div className="p-3 rounded-xl bg-[#181818] border border-rose-500/30 text-rose-400">
                                 <div className="text-[10px] text-rose-400 font-bold uppercase mb-1">Received in Payload</div>
                                 <code>{d.received}</code>
                               </div>
                             </div>
-                            <p className="text-[11px] text-slate-400 pt-1 font-sans">{d.description}</p>
+                            <p className="text-[11px] text-[#b3b3b3] pt-1 font-sans">{d.description}</p>
                           </div>
                         ))}
                       </div>
@@ -593,10 +593,10 @@ export const ProductShowcase: React.FC = () => {
 
                     {/* Quick Raw Preview */}
                     <div className="mt-4">
-                      <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                      <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider mb-2 font-mono">
                         Intercepted Payload Preview
                       </div>
-                      <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-indigo-300 font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-[#1ed760] font-mono text-xs overflow-x-auto">
                         {JSON.stringify(selectedTrace.requestBody, null, 2)}
                       </pre>
                     </div>
@@ -608,28 +608,28 @@ export const ProductShowcase: React.FC = () => {
                   <div className="space-y-4">
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                        <span className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
                           Inbound Request Body
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400">
+                        <span className="text-[11px] font-mono text-[#727272]">
                           {selectedTrace.payloadSizeKb} KB
                         </span>
                       </div>
-                      <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-indigo-300 font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-[#1ed760] font-mono text-xs overflow-x-auto">
                         {JSON.stringify(selectedTrace.requestBody, null, 2)}
                       </pre>
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                        <span className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
                           Local Service Response ({selectedTrace.status})
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400">
+                        <span className="text-[11px] font-mono text-[#727272]">
                           {selectedTrace.durationMs} ms
                         </span>
                       </div>
-                      <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-white font-mono text-xs overflow-x-auto">
                         {JSON.stringify(selectedTrace.responseBody, null, 2)}
                       </pre>
                     </div>
@@ -639,14 +639,14 @@ export const ProductShowcase: React.FC = () => {
                 {/* TAB 3: HEADERS VIEW */}
                 {activeTab === 'headers' && (
                   <div className="space-y-2">
-                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                    <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider mb-2 font-mono">
                       HTTP Request Headers
                     </div>
-                    <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden divide-y divide-slate-200 dark:divide-slate-800/80">
+                    <div className="rounded-2xl border border-[#282828] overflow-hidden divide-y divide-[#282828]">
                       {Object.entries(selectedTrace.headers).map(([key, val]) => (
-                        <div key={key} className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 text-xs font-mono bg-white dark:bg-slate-900/60">
-                          <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{key}</span>
-                          <span className="text-slate-700 dark:text-slate-300 truncate max-w-sm sm:max-w-md">{val}</span>
+                        <div key={key} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 text-xs font-mono bg-[#181818]">
+                          <span className="text-[#1ed760] font-bold">{key}</span>
+                          <span className="text-[#b3b3b3] truncate max-w-sm sm:max-w-md">{val}</span>
                         </div>
                       ))}
                     </div>
@@ -656,40 +656,40 @@ export const ProductShowcase: React.FC = () => {
                 {/* TAB 4: TIMING BREAKDOWN VIEW */}
                 {activeTab === 'timing' && (
                   <div className="space-y-4">
-                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
                       Microsecond Network Timing Waterfall
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 font-mono text-xs text-slate-300">
-                      <div className="flex justify-between text-slate-400 text-[11px]">
-                        <span>DNS Lookup: {selectedTrace.timing.dns}ms</span>
-                        <span>TCP Connect: {selectedTrace.timing.tcp}ms</span>
+                    <div className="p-5 rounded-2xl bg-black border border-[#282828] space-y-3.5 font-mono text-xs text-white">
+                      <div className="flex justify-between text-[#b3b3b3] text-[11px]">
+                        <span>DNS: {selectedTrace.timing.dns}ms</span>
+                        <span>TCP: {selectedTrace.timing.tcp}ms</span>
                         <span>TTFB: {selectedTrace.timing.ttfb}ms</span>
                       </div>
 
                       {/* Visual Timing Waterfall Bar */}
-                      <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
-                        <div style={{ width: '4%' }} className="bg-cyan-400" title="DNS" />
-                        <div style={{ width: '6%' }} className="bg-indigo-500" title="TCP Handshake" />
-                        <div style={{ width: '80%' }} className="bg-amber-400" title="TTFB Server Processing" />
-                        <div style={{ width: '10%' }} className="bg-emerald-400" title="Content Download" />
+                      <div className="w-full h-3 rounded-full bg-[#181818] overflow-hidden flex">
+                        <div style={{ width: '4%' }} className="bg-[#1db954]/50" title="DNS" />
+                        <div style={{ width: '6%' }} className="bg-[#1db954]/70" title="TCP Handshake" />
+                        <div style={{ width: '80%' }} className="bg-[#1ed760]" title="TTFB Server Processing" />
+                        <div style={{ width: '10%' }} className="bg-[#1fdf64]" title="Content Download" />
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px]">
-                        <div className="p-2 rounded bg-white/5 border border-white/5">
-                          <div className="text-cyan-400 font-bold">DNS</div>
+                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                          <div className="text-[#1ed760] font-bold">DNS</div>
                           <div>{selectedTrace.timing.dns} ms</div>
                         </div>
-                        <div className="p-2 rounded bg-white/5 border border-white/5">
-                          <div className="text-indigo-400 font-bold">TCP</div>
+                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                          <div className="text-[#1ed760] font-bold">TCP</div>
                           <div>{selectedTrace.timing.tcp} ms</div>
                         </div>
-                        <div className="p-2 rounded bg-white/5 border border-white/5">
-                          <div className="text-amber-400 font-bold">TTFB</div>
+                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                          <div className="text-[#1ed760] font-bold">TTFB</div>
                           <div>{selectedTrace.timing.ttfb} ms</div>
                         </div>
-                        <div className="p-2 rounded bg-white/5 border border-white/5">
-                          <div className="text-emerald-400 font-bold">Total</div>
+                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                          <div className="text-[#1ed760] font-bold">Total</div>
                           <div>{selectedTrace.timing.total} ms</div>
                         </div>
                       </div>
@@ -701,18 +701,18 @@ export const ProductShowcase: React.FC = () => {
                 {activeTab === 'curl' && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
                         Exact Reproducible cURL Command
                       </span>
                       <button
                         onClick={handleCopyCurl}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-600 text-white hover:bg-indigo-500 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold font-mono bg-[#1ed760] text-black hover:bg-[#1fdf64] transition-all cursor-pointer"
                       >
-                        {copiedCurl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedCurl ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedCurl ? 'Copied' : 'Copy cURL'}</span>
                       </button>
                     </div>
-                    <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-cyan-300 font-mono text-xs overflow-x-auto whitespace-pre-wrap">
+                    <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-[#1ed760] font-mono text-xs overflow-x-auto whitespace-pre-wrap">
                       {generateCurl(selectedTrace)}
                     </pre>
                   </div>
