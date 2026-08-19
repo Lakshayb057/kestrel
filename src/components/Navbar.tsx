@@ -1,15 +1,25 @@
 import React, { useState } from 'react';
-import { Terminal, Sun, Moon, Github, Menu, X, ArrowUpRight, Activity } from 'lucide-react';
+import { Terminal, Sun, Moon, Menu, X, ArrowUpRight, Activity, Search, LayoutDashboard } from 'lucide-react';
 import { Theme } from '../hooks/useTheme';
+import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
   theme: Theme;
   toggleTheme: () => void;
   onOpenTerminal: () => void;
+  onOpenDashboard: () => void;
+  onOpenCommandPalette: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTerminal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ 
+  theme, 
+  toggleTheme, 
+  onOpenTerminal,
+  onOpenDashboard,
+  onOpenCommandPalette,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isAuthenticated, openAuthModal } = useAuth();
 
   return (
     <nav className="sticky top-0 z-40 w-full backdrop-blur-xl bg-black/85 border-b border-[#282828] transition-colors duration-200">
@@ -38,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#b3b3b3]">
+          <div className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#b3b3b3]">
             <a href="#workbench" className="hover:text-[#1ed760] hover:scale-105 transition-all">
               Workbench
             </a>
@@ -58,6 +68,17 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
 
           {/* Right Action Icons & CTA */}
           <div className="hidden md:flex items-center gap-3">
+            
+            {/* Command Palette Trigger */}
+            <button
+              onClick={onOpenCommandPalette}
+              title="Search / Command Palette (⌘K)"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono text-[#b3b3b3] hover:text-white bg-[#181818] hover:bg-[#282828] border border-[#282828] hover:border-[#1ed760]/40 transition-all cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5 text-[#1ed760]" />
+              <span>⌘K</span>
+            </button>
+
             {/* Terminal Shortcut Button */}
             <button
               onClick={onOpenTerminal}
@@ -76,35 +97,34 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
               {theme === 'dark' ? <Sun className="w-4 h-4 text-[#1ed760]" /> : <Moon className="w-4 h-4 text-[#1ed760]" />}
             </button>
 
-            {/* GitHub Link */}
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-full text-[#b3b3b3] hover:text-white bg-[#181818] hover:bg-[#282828] border border-[#282828] hover:border-[#1ed760]/40 transition-all"
-              aria-label="GitHub Repository"
-            >
-              <Github className="w-4 h-4" />
-            </a>
+            {/* Auth / App Console Switcher Button */}
+            {isAuthenticated ? (
+              <button
+                onClick={onOpenDashboard}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] hover:scale-105 shadow-md shadow-[#1ed760]/20 active:scale-95 transition-all cursor-pointer"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5 stroke-[2.5]" />
+                <span>Launch Console</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => openAuthModal('login')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#181818] hover:bg-[#282828] border border-[#282828] hover:border-[#1ed760]/40 active:scale-95 transition-all cursor-pointer"
+              >
+                <span>Sign In</span>
+                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+              </button>
+            )}
 
-            {/* Primary Action Button - Spotify Pill */}
-            <a
-              href="#install"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] hover:scale-105 shadow-md shadow-[#1ed760]/20 active:scale-95 transition-all"
-            >
-              <span>Install CLI</span>
-              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-            </a>
           </div>
 
           {/* Mobile menu trigger */}
           <div className="flex md:hidden items-center gap-2">
             <button
-              onClick={toggleTheme}
-              aria-label="Toggle Theme"
-              className="p-2 rounded-full text-[#b3b3b3] bg-[#181818] border border-[#282828]"
+              onClick={onOpenDashboard}
+              className="px-3 py-1.5 rounded-full text-xs font-bold text-black bg-[#1ed760]"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#1ed760]" /> : <Moon className="w-4 h-4 text-[#1ed760]" />}
+              Console
             </button>
 
             <button
@@ -164,21 +184,23 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenTermin
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
+                onOpenDashboard();
+              }}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold text-black bg-[#1ed760]"
+            >
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              <span>Launch App Console</span>
+            </button>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
                 onOpenTerminal();
               }}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full text-xs font-mono text-[#b3b3b3] bg-[#181818] border border-[#282828] hover:border-[#1ed760]/40 hover:text-white"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full text-xs font-mono text-[#b3b3b3] bg-[#181818] border border-[#282828]"
             >
               <Terminal className="w-3.5 h-3.5 text-[#1ed760]" />
               <span>Launch Terminal HUD (~)</span>
             </button>
-            <a
-              href="#install"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] shadow-md shadow-[#1ed760]/20"
-            >
-              <span>Install CLI (Free Open Source)</span>
-              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-            </a>
           </div>
         </div>
       )}
