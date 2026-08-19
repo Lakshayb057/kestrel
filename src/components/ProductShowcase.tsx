@@ -46,14 +46,7 @@ const INITIAL_TRACES: TraceRequest[] = [
       processed_at: "2026-08-19T12:28:44.215Z",
       invoice_id: "in_1NmbXYZ8912"
     },
-    timing: {
-      dns: 0.1,
-      tcp: 0.3,
-      tls: 0.0,
-      ttfb: 12.8,
-      download: 1.0,
-      total: 14.2
-    },
+    timing: { dns: 0.1, tcp: 0.3, tls: 0.0, ttfb: 12.8, download: 1.0, total: 14.2 },
     schemaValid: true
   },
   {
@@ -78,15 +71,9 @@ const INITIAL_TRACES: TraceRequest[] = [
       data: {
         id: "user_2P9x81KL098",
         email_addresses: [
-          {
-            id: "idn_189281",
-            email_address: "candidate@acdyon.dev",
-            verification: { status: "verified" }
-          }
+          { id: "idn_189281", email_address: "candidate@acdyon.dev", verification: { status: "verified" } }
         ],
-        public_metadata: {
-          role_id: 10482 // Expected UUID string, got integer
-        }
+        public_metadata: { role_id: 10482 }
       },
       object: "event",
       type: "user.created"
@@ -97,21 +84,14 @@ const INITIAL_TRACES: TraceRequest[] = [
       received_type: "number",
       code: "INVALID_FIELD_TYPE"
     },
-    timing: {
-      dns: 0.2,
-      tcp: 0.4,
-      tls: 0.0,
-      ttfb: 37.1,
-      download: 0.9,
-      total: 38.6
-    },
+    timing: { dns: 0.2, tcp: 0.4, tls: 0.0, ttfb: 37.1, download: 0.9, total: 38.6 },
     schemaValid: false,
     diff: [
       {
         field: 'public_metadata.role_id',
-        expected: 'string (UUIDv4: e.g. "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d")',
+        expected: 'string (UUIDv4: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d")',
         received: 'number (10482)',
-        description: 'Webhook sender upgraded to int ID, backend parser threw ZodError.'
+        description: 'Upstream dispatcher changed ID type to integer, failing downstream Zod parser.'
       }
     ]
   },
@@ -129,33 +109,20 @@ const INITIAL_TRACES: TraceRequest[] = [
       'host': 'localhost:8080',
       'user-agent': 'Slackbot 1.0 (+https://api.slack.com/robots)',
       'content-type': 'application/json',
-      'x-slack-request-timestamp': '1708323800', // Stale timestamp > 5 min
+      'x-slack-request-timestamp': '1708323800',
       'x-slack-signature': 'v0=a211b4d2c4e2...'
     },
     requestBody: {
       token: "gIkuvaNzQIHg97ATvDxqgjtO",
       team_id: "T0001",
-      event: {
-        type: "app_mention",
-        user: "U012ABCDEF",
-        text: "<@U0123> run diagnosis for cluster-us-east",
-        ts: "1708323800.000200",
-        channel: "C012AB3CD"
-      },
+      event: { type: "app_mention", user: "U012ABCDEF", text: "<@U0123> diagnose deployment status", ts: "1708323800.000200", channel: "C012AB3CD" },
       type: "event_callback"
     },
     responseBody: {
       error: "Unauthorized",
-      detail: "Signature timestamp expired (> 300s clock drift between Slack replay & localhost)."
+      detail: "Signature timestamp drift > 300 seconds between sender and local system time."
     },
-    timing: {
-      dns: 0.1,
-      tcp: 0.2,
-      tls: 0.0,
-      ttfb: 3.6,
-      download: 0.2,
-      total: 4.1
-    },
+    timing: { dns: 0.1, tcp: 0.2, tls: 0.0, ttfb: 3.6, download: 0.2, total: 4.1 },
     schemaValid: true
   },
   {
@@ -171,28 +138,15 @@ const INITIAL_TRACES: TraceRequest[] = [
     headers: {
       'host': 'localhost:8080',
       'user-agent': 'Shopify-Webhook-Client/3.0',
-      'x-shopify-topic': 'inventory_levels/update',
-      'x-shopify-shop-domain': 'acdyon-store.myshopify.com'
+      'x-shopify-topic': 'inventory_levels/update'
     },
-    requestBody: {
-      inventory_item_id: 802819201,
-      location_id: 4892019,
-      available: -5,
-      updated_at: "2026-08-19T12:27:50Z"
-    },
+    requestBody: { inventory_item_id: 802819201, location_id: 4892019, available: -5 },
     responseBody: {
       error: "Internal Server Error",
       cause: "Database transaction lock timeout after 800ms awaiting inventory_mutex",
       stack_hint: "src/services/inventory.ts:142 (acquireLockWithTimeout)"
     },
-    timing: {
-      dns: 0.1,
-      tcp: 0.3,
-      tls: 0.0,
-      ttfb: 819.0,
-      download: 1.0,
-      total: 820.4
-    },
+    timing: { dns: 0.1, tcp: 0.3, tls: 0.0, ttfb: 819.0, download: 1.0, total: 820.4 },
     schemaValid: true
   }
 ];
@@ -208,7 +162,6 @@ export const ProductShowcase: React.FC = () => {
 
   const selectedTrace = traces.find(t => t.id === selectedId) || traces[0];
 
-  // Filter traces based on status and search query
   const filteredTraces = traces.filter(t => {
     const matchesQuery = t.endpoint.toLowerCase().includes(searchQuery.toLowerCase()) || 
                          t.service.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -221,7 +174,6 @@ export const ProductShowcase: React.FC = () => {
     return true;
   });
 
-  // Action: Simulate a live synthetic incoming webhook
   const handleSimulateWebhook = () => {
     setIsSimulating(true);
 
@@ -249,34 +201,10 @@ export const ProductShowcase: React.FC = () => {
         },
         requestBody: {
           ref: "refs/heads/main",
-          before: "6113728f44142d6b327b2e14b",
-          after: "882194c733f11902bb1479d20",
-          repository: {
-            name: "acdyon-core-platform",
-            full_name: "acdyon/acdyon-core-platform",
-            private: true
-          },
-          commits: [
-            {
-              id: "882194c733f11902bb1479d20",
-              message: "feat: zero-latency webhook buffer with memory ring",
-              author: { name: "Acdyon Lead Engineer", email: "engineer@acdyon.dev" }
-            }
-          ]
+          commits: [{ id: "882194c", message: "feat: zero-latency webhook buffer", author: "Acdyon Lead Engineer" }]
         },
-        responseBody: {
-          dispatched_jobs: 3,
-          queue_latency_ms: 0.9,
-          acknowledged: true
-        },
-        timing: {
-          dns: 0.1,
-          tcp: 0.2,
-          tls: 0.0,
-          ttfb: 7.9,
-          download: 0.5,
-          total: 8.7
-        },
+        responseBody: { dispatched_jobs: 3, queue_latency_ms: 0.9, acknowledged: true },
+        timing: { dns: 0.1, tcp: 0.2, tls: 0.0, ttfb: 7.9, download: 0.5, total: 8.7 },
         schemaValid: true
       };
 
@@ -284,13 +212,13 @@ export const ProductShowcase: React.FC = () => {
       setSelectedId(newTrace.id);
       setActiveTab('payload');
       setIsSimulating(false);
-    }, 600);
+    }, 500);
   };
 
   const getStatusBadge = (status: StatusCode) => {
     if (status >= 200 && status < 300) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#1ed760]/15 text-[#1ed760] border border-[#1ed760]/30">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
           <CheckCircle2 className="w-3 h-3" />
           {status}
         </span>
@@ -298,14 +226,14 @@ export const ProductShowcase: React.FC = () => {
     }
     if (status >= 400 && status < 500) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
           <AlertTriangle className="w-3 h-3" />
           {status}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20">
         <XCircle className="w-3 h-3" />
         {status}
       </span>
@@ -332,92 +260,92 @@ export const ProductShowcase: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1ed760]/10 border border-[#1ed760]/30 text-xs font-mono text-[#1ed760] mb-3">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Interactive Live Product Workbench</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414] border border-[#262626] text-xs font-mono text-[#a1a1aa] mb-3">
+            <Cpu className="w-3.5 h-3.5 text-[#1ed760]" />
+            <span>Interactive Telemetry Inspector</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Not a screenshot. A live developer sandbox.
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Live local debugger. Not a static screenshot.
           </h2>
-          <p className="mt-3 text-[#b3b3b3] text-sm sm:text-base">
-            Click any intercepted trace below to inspect raw payloads, compare schema diffs in real time, or trigger a live synthetic webhook.
+          <p className="mt-2.5 text-[#a1a1aa] text-sm sm:text-base">
+            Click intercepted traces below to inspect raw payloads, compare schema diffs, or simulate incoming delivery.
           </p>
         </div>
 
-        {/* The Product UI Container (Spotify Dark Window) */}
-        <div className="rounded-2xl border border-[#282828] bg-[#121212] shadow-2xl shadow-black/80 overflow-hidden backdrop-blur-2xl">
+        {/* The Product UI Container */}
+        <div className="rounded-2xl border border-[#222222] bg-[#0e0e0e] shadow-xl overflow-hidden">
           
-          {/* Top Workbench Window Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#282828] bg-[#181818]">
+          {/* Top Window Title Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#222222] bg-[#121212]">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5 mr-2">
-                <div className="w-3 h-3 rounded-full bg-[#282828] hover:bg-rose-500/80 transition-colors" />
-                <div className="w-3 h-3 rounded-full bg-[#282828] hover:bg-amber-500/80 transition-colors" />
-                <div className="w-3 h-3 rounded-full bg-[#282828] hover:bg-[#1ed760] transition-colors" />
+                <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
+                <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
+                <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
               </div>
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-[#282828] text-xs font-mono text-[#b3b3b3]">
-                <span className="w-2 h-2 rounded-full bg-[#1ed760] animate-pulse" />
+              <div className="flex items-center gap-2 px-2.5 py-0.5 rounded bg-black/60 border border-[#242424] text-xs font-mono text-[#a1a1aa]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1ed760]" />
                 <span>localhost:8080 (Listening)</span>
               </div>
             </div>
 
-            {/* Live Interactive Trigger Button (Spotify Green Pill) */}
+            {/* Live Interactive Trigger Button */}
             <div className="flex items-center gap-2">
               <button
                 onClick={handleSimulateWebhook}
                 disabled={isSimulating}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold text-black bg-[#1ed760] hover:bg-[#1fdf64] hover:scale-105 disabled:opacity-50 shadow-md shadow-[#1ed760]/20 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-black bg-[#1ed760] hover:bg-[#1fdf64] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <Sparkles className={`w-3.5 h-3.5 ${isSimulating ? 'animate-spin' : ''}`} />
-                <span>{isSimulating ? 'Dispatching...' : 'Simulate Inbound Webhook'}</span>
+                <span>{isSimulating ? 'Sending...' : 'Simulate Inbound Webhook'}</span>
               </button>
             </div>
           </div>
 
-          {/* Workbench Grid Layout: Left Trace List (5 Cols) + Right Detail Inspector (7 Cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px]">
+          {/* Workbench Grid Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
             
             {/* LEFT PANE: Intercepted Request Stream */}
-            <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#282828] flex flex-col bg-[#121212]">
+            <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#222222] flex flex-col bg-[#0e0e0e]">
               
               {/* Search & Filter Header */}
-              <div className="p-3.5 border-b border-[#282828] space-y-2.5 bg-black/40">
+              <div className="p-3 border-b border-[#222222] space-y-2 bg-[#121212]/50">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#727272]" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#71717a]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Filter by route or service..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-full bg-[#181818] border border-[#282828] text-white placeholder-[#727272] focus:outline-none focus:border-[#1ed760] focus:ring-1 focus:ring-[#1ed760] transition-all"
+                    placeholder="Filter route or service..."
+                    className="w-full pl-8 pr-3 py-1 text-xs rounded-md bg-[#161616] border border-[#242424] text-white placeholder-[#71717a] focus:outline-none focus:border-[#383838]"
                   />
                 </div>
 
                 {/* Filter Pills */}
-                <div className="flex items-center gap-1.5 text-[11px] font-mono">
+                <div className="flex items-center gap-1 text-[11px] font-mono">
                   {(['ALL', '2xx', '4xx', '5xx'] as const).map((filter) => (
                     <button
                       key={filter}
                       onClick={() => setStatusFilter(filter)}
-                      className={`px-3 py-0.5 rounded-full transition-all cursor-pointer ${
+                      className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
                         statusFilter === filter
-                          ? 'bg-[#1ed760] text-black font-bold shadow-sm shadow-[#1ed760]/20'
-                          : 'text-[#b3b3b3] hover:bg-[#181818] hover:text-white'
+                          ? 'bg-[#222222] text-white font-medium border border-[#333333]'
+                          : 'text-[#71717a] hover:text-white'
                       }`}
                     >
                       {filter}
                     </button>
                   ))}
-                  <span className="ml-auto text-[#727272] text-[10px]">
+                  <span className="ml-auto text-[#71717a] text-[10px]">
                     {filteredTraces.length} recorded
                   </span>
                 </div>
               </div>
 
               {/* Trace List Items */}
-              <div className="flex-1 overflow-y-auto divide-y divide-[#282828]/60 max-h-[480px]">
+              <div className="flex-1 overflow-y-auto divide-y divide-[#1c1c1c] max-h-[460px]">
                 {filteredTraces.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-[#727272]">
+                  <div className="p-8 text-center text-xs text-[#71717a]">
                     No traces matched your filter.
                   </div>
                 ) : (
@@ -427,26 +355,26 @@ export const ProductShowcase: React.FC = () => {
                       <button
                         key={trace.id}
                         onClick={() => setSelectedId(trace.id)}
-                        className={`w-full text-left p-3.5 transition-all flex flex-col gap-1.5 cursor-pointer ${
+                        className={`w-full text-left p-3 transition-colors flex flex-col gap-1.5 cursor-pointer ${
                           isSelected
-                            ? 'bg-[#1ed760]/10 border-l-4 border-[#1ed760]'
-                            : 'hover:bg-[#181818]'
+                            ? 'bg-[#161616] border-l-2 border-[#1ed760]'
+                            : 'hover:bg-[#121212]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 overflow-hidden">
-                            <span className="text-[10px] font-bold font-mono px-1.5 py-0.5 rounded bg-[#282828] text-white">
+                            <span className="text-[10px] font-bold font-mono px-1 rounded bg-[#202020] text-[#a1a1aa]">
                               {trace.method}
                             </span>
-                            <span className={`text-xs font-mono font-medium truncate ${isSelected ? 'text-[#1ed760]' : 'text-white'}`}>
+                            <span className={`text-xs font-mono font-medium truncate ${isSelected ? 'text-white' : 'text-[#a1a1aa]'}`}>
                               {trace.endpoint}
                             </span>
                           </div>
                           {getStatusBadge(trace.status)}
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-[#b3b3b3] font-mono">
-                          <span className="flex items-center gap-1 text-[10px] text-[#727272]">
+                        <div className="flex items-center justify-between text-[11px] text-[#71717a] font-mono">
+                          <span className="flex items-center gap-1 text-[10px]">
                             <Clock className="w-3 h-3" />
                             {trace.timestamp}
                           </span>
@@ -470,32 +398,29 @@ export const ProductShowcase: React.FC = () => {
             </div>
 
             {/* RIGHT PANE: Deep Trace Inspector */}
-            <div className="lg:col-span-7 flex flex-col bg-[#121212]">
+            <div className="lg:col-span-7 flex flex-col bg-[#0e0e0e]">
               
-              {/* Trace Inspector Sub-navigation Tabs */}
-              <div className="flex items-center justify-between border-b border-[#282828] px-4 py-2 bg-[#181818]/60">
-                <div className="flex items-center gap-1.5 text-xs font-semibold">
+              {/* Trace Inspector Tabs */}
+              <div className="flex items-center justify-between border-b border-[#222222] px-4 py-2 bg-[#121212]/40">
+                <div className="flex items-center gap-1 text-xs font-medium">
                   <button
                     onClick={() => setActiveTab('diff')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       activeTab === 'diff'
-                        ? 'bg-[#1ed760] text-black font-bold'
-                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
+                        ? 'bg-[#202020] text-white border border-[#303030]'
+                        : 'text-[#71717a] hover:text-white'
                     }`}
                   >
                     <FileDiff className="w-3.5 h-3.5" />
                     <span>Schema Diff</span>
-                    {!selectedTrace.schemaValid && (
-                      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                    )}
                   </button>
 
                   <button
                     onClick={() => setActiveTab('payload')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       activeTab === 'payload'
-                        ? 'bg-[#1ed760] text-black font-bold'
-                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
+                        ? 'bg-[#202020] text-white border border-[#303030]'
+                        : 'text-[#71717a] hover:text-white'
                     }`}
                   >
                     <Code2 className="w-3.5 h-3.5" />
@@ -504,10 +429,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('headers')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       activeTab === 'headers'
-                        ? 'bg-[#1ed760] text-black font-bold'
-                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
+                        ? 'bg-[#202020] text-white border border-[#303030]'
+                        : 'text-[#71717a] hover:text-white'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5" />
@@ -516,10 +441,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('timing')}
-                    className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       activeTab === 'timing'
-                        ? 'bg-[#1ed760] text-black font-bold'
-                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
+                        ? 'bg-[#202020] text-white border border-[#303030]'
+                        : 'text-[#71717a] hover:text-white'
                     }`}
                   >
                     <Clock className="w-3.5 h-3.5" />
@@ -528,10 +453,10 @@ export const ProductShowcase: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('curl')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       activeTab === 'curl'
-                        ? 'bg-[#1ed760] text-black font-bold'
-                        : 'text-[#b3b3b3] hover:text-white hover:bg-[#282828]'
+                        ? 'bg-[#202020] text-white border border-[#303030]'
+                        : 'text-[#71717a] hover:text-white'
                     }`}
                   >
                     <Terminal className="w-3.5 h-3.5" />
@@ -539,64 +464,63 @@ export const ProductShowcase: React.FC = () => {
                   </button>
                 </div>
 
-                <span className="text-[11px] font-mono text-[#727272] hidden sm:inline-block">
+                <span className="text-[11px] font-mono text-[#71717a] hidden sm:inline-block">
                   {selectedTrace.id}
                 </span>
               </div>
 
               {/* Inspector Content Area */}
-              <div className="flex-1 p-4 sm:p-6 overflow-y-auto max-h-[500px]">
+              <div className="flex-1 p-5 overflow-y-auto max-h-[470px]">
                 
                 {/* TAB 1: SCHEMA DIFF VIEW */}
                 {activeTab === 'diff' && (
                   <div className="space-y-4">
                     {selectedTrace.schemaValid ? (
-                      <div className="p-4 rounded-2xl bg-[#1ed760]/10 border border-[#1ed760]/30 text-[#1ed760] text-xs flex items-start gap-3">
-                        <ShieldCheck className="w-5 h-5 text-[#1ed760] shrink-0 mt-0.5" />
+                      <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-start gap-3">
+                        <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                         <div>
-                          <div className="font-bold text-sm text-white">Payload Schema Matches 100%</div>
-                          <p className="mt-1 text-[#b3b3b3] text-xs leading-relaxed">
+                          <div className="font-semibold text-white">Payload Schema Matches 100%</div>
+                          <p className="mt-0.5 text-[#a1a1aa] text-xs">
                             No field regressions or type mutations detected against your registered TypeScript / Zod definition.
                           </p>
                         </div>
                       </div>
                     ) : (
                       <div className="space-y-3">
-                        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-3">
+                        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-start gap-3">
                           <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <div className="font-bold text-sm text-white">Schema Incompatibility Detected</div>
-                            <p className="mt-0.5 text-[#b3b3b3] text-xs">
+                            <div className="font-semibold text-white">Schema Incompatibility Detected</div>
+                            <p className="mt-0.5 text-[#a1a1aa] text-xs">
                               The upstream webhook payload mutated a data type without warning:
                             </p>
                           </div>
                         </div>
 
                         {selectedTrace.diff?.map((d, i) => (
-                          <div key={i} className="p-4 rounded-2xl bg-black border border-[#282828] text-white font-mono text-xs space-y-2.5">
-                            <div className="text-[#1ed760] font-bold">{d.field}</div>
+                          <div key={i} className="p-4 rounded-xl bg-[#121212] border border-[#222222] text-white font-mono text-xs space-y-2.5">
+                            <div className="text-cyan-400 font-semibold">{d.field}</div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-                              <div className="p-3 rounded-xl bg-[#181818] border border-[#1ed760]/30 text-[#1ed760]">
-                                <div className="text-[10px] text-[#1ed760] font-bold uppercase mb-1">Expected Schema</div>
+                              <div className="p-2.5 rounded-lg bg-[#181818] border border-emerald-500/30 text-emerald-300">
+                                <div className="text-[10px] text-emerald-400 font-bold uppercase mb-1">Expected Schema</div>
                                 <code>{d.expected}</code>
                               </div>
-                              <div className="p-3 rounded-xl bg-[#181818] border border-rose-500/30 text-rose-400">
+                              <div className="p-2.5 rounded-lg bg-[#181818] border border-rose-500/30 text-rose-300">
                                 <div className="text-[10px] text-rose-400 font-bold uppercase mb-1">Received in Payload</div>
                                 <code>{d.received}</code>
                               </div>
                             </div>
-                            <p className="text-[11px] text-[#b3b3b3] pt-1 font-sans">{d.description}</p>
+                            <p className="text-[11px] text-[#71717a] pt-1 font-sans">{d.description}</p>
                           </div>
                         ))}
                       </div>
                     )}
 
-                    {/* Quick Raw Preview */}
                     <div className="mt-4">
-                      <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider mb-2 font-mono">
+                      <div className="text-xs font-semibold text-[#71717a] uppercase tracking-wider mb-2 font-mono">
                         Intercepted Payload Preview
                       </div>
-                      <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-[#1ed760] font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-xl bg-[#080808] border border-[#202020] text-[#1ed760] font-mono text-xs overflow-x-auto">
                         {JSON.stringify(selectedTrace.requestBody, null, 2)}
                       </pre>
                     </div>
@@ -608,28 +532,28 @@ export const ProductShowcase: React.FC = () => {
                   <div className="space-y-4">
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
+                        <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider font-mono">
                           Inbound Request Body
                         </span>
-                        <span className="text-[11px] font-mono text-[#727272]">
+                        <span className="text-[11px] font-mono text-[#71717a]">
                           {selectedTrace.payloadSizeKb} KB
                         </span>
                       </div>
-                      <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-[#1ed760] font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-xl bg-[#080808] border border-[#202020] text-[#1ed760] font-mono text-xs overflow-x-auto">
                         {JSON.stringify(selectedTrace.requestBody, null, 2)}
                       </pre>
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
+                        <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider font-mono">
                           Local Service Response ({selectedTrace.status})
                         </span>
-                        <span className="text-[11px] font-mono text-[#727272]">
+                        <span className="text-[11px] font-mono text-[#71717a]">
                           {selectedTrace.durationMs} ms
                         </span>
                       </div>
-                      <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-white font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-xl bg-[#080808] border border-[#202020] text-white font-mono text-xs overflow-x-auto">
                         {JSON.stringify(selectedTrace.responseBody, null, 2)}
                       </pre>
                     </div>
@@ -639,14 +563,14 @@ export const ProductShowcase: React.FC = () => {
                 {/* TAB 3: HEADERS VIEW */}
                 {activeTab === 'headers' && (
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider mb-2 font-mono">
+                    <div className="text-xs font-semibold text-[#71717a] uppercase tracking-wider mb-2 font-mono">
                       HTTP Request Headers
                     </div>
-                    <div className="rounded-2xl border border-[#282828] overflow-hidden divide-y divide-[#282828]">
+                    <div className="rounded-xl border border-[#222222] overflow-hidden divide-y divide-[#222222]">
                       {Object.entries(selectedTrace.headers).map(([key, val]) => (
-                        <div key={key} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 text-xs font-mono bg-[#181818]">
-                          <span className="text-[#1ed760] font-bold">{key}</span>
-                          <span className="text-[#b3b3b3] truncate max-w-sm sm:max-w-md">{val}</span>
+                        <div key={key} className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 text-xs font-mono bg-[#101010]">
+                          <span className="text-[#1ed760] font-semibold">{key}</span>
+                          <span className="text-[#a1a1aa] truncate max-w-sm sm:max-w-md">{val}</span>
                         </div>
                       ))}
                     </div>
@@ -656,19 +580,18 @@ export const ProductShowcase: React.FC = () => {
                 {/* TAB 4: TIMING BREAKDOWN VIEW */}
                 {activeTab === 'timing' && (
                   <div className="space-y-4">
-                    <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
+                    <div className="text-xs font-semibold text-[#71717a] uppercase tracking-wider font-mono">
                       Microsecond Network Timing Waterfall
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-black border border-[#282828] space-y-3.5 font-mono text-xs text-white">
-                      <div className="flex justify-between text-[#b3b3b3] text-[11px]">
+                    <div className="p-4 rounded-xl bg-[#101010] border border-[#222222] space-y-3 font-mono text-xs text-white">
+                      <div className="flex justify-between text-[#71717a] text-[11px]">
                         <span>DNS: {selectedTrace.timing.dns}ms</span>
                         <span>TCP: {selectedTrace.timing.tcp}ms</span>
                         <span>TTFB: {selectedTrace.timing.ttfb}ms</span>
                       </div>
 
-                      {/* Visual Timing Waterfall Bar */}
-                      <div className="w-full h-3 rounded-full bg-[#181818] overflow-hidden flex">
+                      <div className="w-full h-2.5 rounded-full bg-[#181818] overflow-hidden flex">
                         <div style={{ width: '4%' }} className="bg-[#1db954]/50" title="DNS" />
                         <div style={{ width: '6%' }} className="bg-[#1db954]/70" title="TCP Handshake" />
                         <div style={{ width: '80%' }} className="bg-[#1ed760]" title="TTFB Server Processing" />
@@ -676,19 +599,19 @@ export const ProductShowcase: React.FC = () => {
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px]">
-                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                        <div className="p-2 rounded-lg bg-[#141414] border border-[#222222]">
                           <div className="text-[#1ed760] font-bold">DNS</div>
                           <div>{selectedTrace.timing.dns} ms</div>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                        <div className="p-2 rounded-lg bg-[#141414] border border-[#222222]">
                           <div className="text-[#1ed760] font-bold">TCP</div>
                           <div>{selectedTrace.timing.tcp} ms</div>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                        <div className="p-2 rounded-lg bg-[#141414] border border-[#222222]">
                           <div className="text-[#1ed760] font-bold">TTFB</div>
                           <div>{selectedTrace.timing.ttfb} ms</div>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-[#181818] border border-[#282828]">
+                        <div className="p-2 rounded-lg bg-[#141414] border border-[#222222]">
                           <div className="text-[#1ed760] font-bold">Total</div>
                           <div>{selectedTrace.timing.total} ms</div>
                         </div>
@@ -701,18 +624,18 @@ export const ProductShowcase: React.FC = () => {
                 {activeTab === 'curl' && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#b3b3b3] uppercase tracking-wider font-mono">
+                      <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider font-mono">
                         Exact Reproducible cURL Command
                       </span>
                       <button
                         onClick={handleCopyCurl}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold font-mono bg-[#1ed760] text-black hover:bg-[#1fdf64] transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[#1ed760] text-black hover:bg-[#1fdf64] transition-colors cursor-pointer"
                       >
-                        {copiedCurl ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedCurl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedCurl ? 'Copied' : 'Copy cURL'}</span>
                       </button>
                     </div>
-                    <pre className="p-4 rounded-2xl bg-black border border-[#282828] text-[#1ed760] font-mono text-xs overflow-x-auto whitespace-pre-wrap">
+                    <pre className="p-4 rounded-xl bg-[#080808] border border-[#202020] text-[#1ed760] font-mono text-xs overflow-x-auto whitespace-pre-wrap">
                       {generateCurl(selectedTrace)}
                     </pre>
                   </div>

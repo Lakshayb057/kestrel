@@ -57,7 +57,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 <div className="font-extrabold text-white font-mono text-sm leading-none">
                   kestrel<span className="text-[#1ed760]">.</span>
                 </div>
-                <div className="text-[10px] font-mono text-[#1ed760] mt-0.5">Console v1.4</div>
+                <div className="text-[10px] font-mono text-[#71717a] mt-0.5">Localhost Proxy</div>
               </div>
             </div>
 
